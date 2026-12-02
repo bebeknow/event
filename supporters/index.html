@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>베베노 서포터즈 1기 · 내 활동</title>
+<style>
+  :root { --bg: #FBF7F3; --card: #fff; --ink: #2b2420; --ink2: #6f655e; --line: #eadfd4; --brown: #8E6C57; --deep: #4A3A30; --soft: #F1E6DC;
+    --ok: #1e7a46; --ok-bg: #e7f5ec; --no: #b3261e; --no-bg: #fdecea; --wait: #8a6d00; --wait-bg: #fff6d6; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px 60px; }
+  header { text-align: center; margin: 6px 0 16px; }
+  header img { height: 26px; }
+  header h1 { font-size: 19px; margin: 8px 0 2px; color: var(--deep); }
+  header p { margin: 0; color: var(--ink2); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .card h2 { font-size: 16px; margin: 0 0 10px; color: var(--deep); display: flex; justify-content: space-between; align-items: center; }
+  .card h2 small { font-weight: 400; font-size: 12px; color: var(--ink2); }
+  label.f { display: grid; gap: 4px; font-size: 13px; color: var(--ink2); margin-bottom: 10px; }
+  label.f b { color: var(--ink); font-weight: 700; }
+  input { font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+  input:focus { outline: 2px solid var(--brown); outline-offset: -1px; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 10px 12px; }
+  button.primary { background: var(--brown); border-color: var(--brown); color: #fff; font-weight: 700; width: 100%; padding: 13px; font-size: 16px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .msg { font-size: 13px; margin-top: 8px; min-height: 1em; }
+  .msg.err { color: var(--no); }
+  .msg.ok { color: var(--ok); }
+  .note { font-size: 12px; color: var(--ink2); margin: 8px 0 0; }
+  .center { text-align: center; padding: 40px 10px; color: var(--ink2); }
+  /* 진행 */
+  .prog { display: grid; gap: 10px; }
+  .pr { display: grid; grid-template-columns: 58px 1fr 44px; align-items: center; gap: 8px; font-size: 14px; }
+  .pr b { color: var(--deep); }
+  .bar { display: flex; gap: 4px; }
+  .bar i { flex: 1; height: 12px; border-radius: 6px; background: var(--soft); }
+  .bar i.on { background: var(--brown); }
+  .pr .n { text-align: right; font-weight: 700; }
+  .due { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+  .due b { color: var(--deep); }
+  .due span:first-child { white-space: nowrap; }
+  .due span:last-child { text-align: right; }
+  .due.late { background: var(--no-bg); color: var(--no); }
+  .done { margin-top: 10px; text-align: center; font-weight: 700; color: var(--ok); }
+  /* 등록 */
+  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .kinds button { padding: 9px 4px; font-weight: 700; color: var(--ink2); }
+  .kinds button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+  .addrow { display: flex; gap: 6px; }
+  .addrow input { flex: 1; min-width: 0; }
+  .addrow button { flex: none; background: var(--brown); border-color: var(--brown); color: #fff; font-weight: 700; padding: 0 16px; }
+  /* 게시물 */
+  .post { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .post:first-child { border-top: 0; padding-top: 0; }
+  .kind { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--soft); color: var(--deep); }
+  .post a { color: var(--ink); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .post .sub { grid-column: 2 / 4; font-size: 12px; color: var(--ink2); display: flex; gap: 8px; align-items: center; }
+  .st { font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
+  .st.s0 { background: var(--wait-bg); color: var(--wait); }
+  .st.s1 { background: var(--ok-bg); color: var(--ok); }
+  .st.s2 { background: var(--no-bg); color: var(--no); }
+  .del { border: 0; background: none; color: var(--ink2); padding: 4px 6px; font-size: 13px; }
+  .info { display: grid; grid-template-columns: 90px 1fr; gap: 4px 8px; font-size: 14px; }
+  .info span { color: var(--ink2); }
+  .info div { word-break: break-all; }
+  .link { background: none; border: 0; color: var(--brown); padding: 0; font-size: 13px; text-decoration: underline; }
+  footer { text-align: center; font-size: 11px; color: #b0a59b; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../img/logo.png" alt="bebeknow">
+    <h1>아기비데 서포터즈 1기</h1>
+    <p id="hello">내 활동 페이지</p>
+  </header>
+
+  <div id="loading" class="center">불러오는 중…</div>
+  <div id="fail" class="center" hidden></div>
+
+  <!-- 정보 등록 -->
+  <form id="reg" class="card" hidden autocomplete="on">
+    <h2 id="regTitle">서포터 정보 등록</h2>
+    <label class="f"><b>이름</b><input id="fName" maxlength="20" required autocomplete="name"></label>
+    <label class="f"><b>연락처</b><input id="fPhone" inputmode="tel" maxlength="13" placeholder="010-0000-0000" required autocomplete="tel"></label>
+    <label class="f"><b>인스타그램 계정</b><input id="fInsta" maxlength="40" placeholder="@계정" required autocapitalize="off"></label>
+    <label class="f"><b>아이 생년월일</b><input id="fBaby" type="date" required></label>
+    <label class="f"><span><b>유튜브 채널 주소</b> (있으면)</span><input id="fYt" type="url" inputmode="url" placeholder="https://youtube.com/@..." autocapitalize="off"></label>
+    <label class="f"><span><b>블로그 주소</b> (있으면)</span><input id="fBlog" type="url" inputmode="url" placeholder="https://blog.naver.com/..." autocapitalize="off"></label>
+    <button class="primary" id="regBtn">등록하기</button>
+    <div class="msg" id="regMsg"></div>
+    <p class="note">입력하신 정보는 서포터즈 활동 연락과 우수 활동자 상품권 발송에만 써요.</p>
+    <button type="button" class="link" id="regCancel" hidden>취소</button>
+  </form>
+
+  <!-- 내 활동 -->
+  <div id="main" hidden>
+    <div class="card">
+      <h2>내 진행 상황 <small>4주 동안 7개</small></h2>
+      <div class="prog" id="prog"></div>
+      <div class="due" id="due"></div>
+      <div class="done" id="done" hidden>🎉 7개를 모두 올려 주셨어요. 감사해요!</div>
+    </div>
+
+    <form class="card" id="add">
+      <h2>게시물 링크 등록</h2>
+      <div class="kinds" id="kinds">
+        <button type="button" data-k="릴스" aria-pressed="true">릴스</button>
+        <button type="button" data-k="피드" aria-pressed="false">피드</button>
+        <button type="button" data-k="유튜브" aria-pressed="false">유튜브</button>
+        <button type="button" data-k="블로그" aria-pressed="false">블로그</button>
+      </div>
+      <div class="addrow">
+        <input id="url" type="url" inputmode="url" placeholder="게시물 링크 붙여넣기" autocapitalize="off" required>
+        <button id="addBtn">등록</button>
+      </div>
+      <div class="msg" id="addMsg"></div>
+      <p class="note">게시물을 올린 뒤 24시간 안에 등록해 주세요. 인스타 앱에서 게시물 오른쪽 위 ⋯ 또는 종이비행기 → <b>링크 복사</b>로 주소를 가져올 수 있어요.</p>
+    </form>
+
+    <div class="card">
+      <h2>등록한 게시물 <small id="postCount"></small></h2>
+      <div id="posts"></div>
+      <p class="note">'확인'은 베베노가 광고 표기까지 확인한 게시물이에요. '인정 안 됨'은 개수에서 빠져요. 확인 전인 링크만 지울 수 있어요.</p>
+    </div>
+
+    <div class="card">
+      <h2>내 정보 <button type="button" class="link" id="edit">수정</button></h2>
+      <div class="info" id="info"></div>
+    </div>
+  </div>
+
+  <footer>문의: 서포터즈 카톡방 또는 @bebeknow DM · v2026.12.02-1</footer>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwOrp74H1BYqzJ-8Wv7jv4q5qJ8K0qfA1z6YpHIRz-LsfTCHWrP8SoGe_8QYl51Q_zOew/exec";
+const GOAL = { "릴스": 4, "피드": 3 };
+const CHECK_CLS = { "확인 전": "s0", "확인": "s1", "인정 안 됨": "s2" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const key = new URLSearchParams(location.search).get("t") || "";
+let me = null, kind = "릴스";
+
+function call(body) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 60000);
+  return fetch(GAS_URL, { method: "POST", body: JSON.stringify(Object.assign({ t: key }, body)), signal: ctl.signal, redirect: "follow" })
+    .then(r => r.json()).finally(() => clearTimeout(t));
+}
+const say = (id, text, cls) => { $(id).className = "msg" + (cls ? " " + cls : ""); $(id).textContent = text; };
+function fail(text) { $("loading").hidden = true; $("reg").hidden = true; $("main").hidden = true; $("fail").hidden = false; $("fail").textContent = text; }
+
+function dateOnly(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function today() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+const WD = "일월화수목금토";
+const md = d => (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + WD[d.getDay()] + ")";
+function months(s) {
+  const b = dateOnly(s); if (!b) return "";
+  const t = today(); let m = (t.getFullYear() - b.getFullYear()) * 12 + t.getMonth() - b.getMonth();
+  if (t.getDate() < b.getDate()) m--;
+  return m < 0 ? "" : m + "개월";
+}
+function counts(posts) {
+  const c = { "릴스": 0, "피드": 0, "유튜브": 0, "블로그": 0 };
+  posts.forEach(p => { if (p.check !== "인정 안 됨" && c[p.kind] != null) c[p.kind]++; });
+  return c;
+}
+
+function render() {
+  $("loading").hidden = true; $("fail").hidden = true;
+  $("hello").textContent = me.name ? me.name + "님의 활동 페이지" : "@" + me.insta + "님, 환영해요";
+  if (me.state === "초대") { openReg(true); return; }
+  $("reg").hidden = true; $("main").hidden = false;
+  const c = counts(me.posts);
+  const bar = (n, g) => "<div class='bar'>" + Array.from({ length: g }, (_, i) => "<i class='" + (i < n ? "on" : "") + "'></i>").join("") + "</div>";
+  $("prog").innerHTML =
+    ["릴스", "피드"].map(k => "<div class='pr'><b>" + k + "</b>" + bar(c[k], GOAL[k]) + "<span class='n'>" + c[k] + "/" + GOAL[k] + "</span></div>").join("") +
+    ((c["유튜브"] + c["블로그"]) ? "<div class='pr'><b>유튜브·블로그</b><span></span><span class='n'>" + (c["유튜브"] + c["블로그"]) + "개</span></div>" : "");
+  const due = dateOnly(me.due), dueEl = $("due");
+  dueEl.classList.remove("late");
+  if (!due) dueEl.innerHTML = "<span>마감일</span><span>제품을 받으신 날이 확인되면 표시돼요</span>";
+  else {
+    const left = Math.round((due - today()) / 864e5);
+    dueEl.innerHTML = "<span>마감 <b>" + md(due) + "</b></span><span>" + (left > 0 ? "D-" + left : left === 0 ? "오늘 마감" : "마감 지남") + "</span>";
+    if (left < 0) dueEl.classList.add("late");
+  }
+  $("done").hidden = !(c["릴스"] >= 4 && c["피드"] >= 3);
+  $("postCount").textContent = me.posts.length ? me.posts.length + "개" : "";
+  $("posts").innerHTML = me.posts.length ? me.posts.slice().reverse().map(p =>
+    "<div class='post'><span class='kind'>" + esc(p.kind) + "</span><a href='" + esc(p.url) + "' target='_blank' rel='noopener'>" + esc(p.url.replace(/^https?:\/\/(www\.)?/, "")) + "</a>" +
+    (p.check === "확인 전" ? "<button class='del' data-del='" + esc(p.id) + "' aria-label='지우기'>✕</button>" : "<span></span>") +
+    "<div class='sub'><span>" + esc(p.at) + "</span><span class='st " + CHECK_CLS[p.check] + "'>" + esc(p.check) + "</span></div></div>").join("")
+    : "<div class='note'>아직 등록한 게시물이 없어요.</div>";
+  const ext = u => u ? "<a href='" + esc(u) + "' target='_blank' rel='noopener'>" + esc(u.replace(/^https?:\/\/(www\.)?/, "")) + "</a>" : "-";
+  $("info").innerHTML =
+    "<span>이름</span><div>" + esc(me.name) + "</div><span>연락처</span><div>" + esc(me.phone) + "</div>" +
+    "<span>인스타</span><div>@" + esc(me.insta) + "</div><span>아이</span><div>" + esc(me.baby) + (months(me.baby) ? " (" + months(me.baby) + ")" : "") + "</div>" +
+    "<span>유튜브</span><div>" + ext(me.youtube) + "</div><span>블로그</span><div>" + ext(me.blog) + "</div>";
+}
+
+function openReg(first) {
+  $("loading").hidden = true; $("main").hidden = first; $("reg").hidden = false;
+  $("regTitle").textContent = first ? "서포터 정보 등록" : "내 정보 수정";
+  $("regBtn").textContent = first ? "등록하기" : "저장";
+  $("regCancel").hidden = first;
+  $("fName").value = me.name || ""; $("fPhone").value = me.phone || ""; $("fInsta").value = me.insta ? "@" + me.insta : "";
+  $("fBaby").value = me.baby || ""; $("fYt").value = me.youtube || ""; $("fBlog").value = me.blog || "";
+  $("fBaby").max = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+  if (!first) $("reg").scrollIntoView({ behavior: "smooth" });
+}
+$("edit").onclick = () => { $("main").hidden = true; openReg(false); };
+$("regCancel").onclick = () => render();
+
+$("reg").addEventListener("submit", e => {
+  e.preventDefault();
+  const phone = $("fPhone").value.replace(/\D/g, "");
+  if (phone.length < 10 || phone.length > 11) return say("regMsg", "연락처를 다시 확인해 주세요.", "err");
+  $("regBtn").disabled = true; say("regMsg", "저장 중…");
+  call({ action: "supRegister", name: $("fName").value, phone, insta: $("fInsta").value, baby: $("fBaby").value, youtube: $("fYt").value.trim(), blog: $("fBlog").value.trim() })
+    .then(r => {
+      if (r.status === "ok") { me = r.me; say("regMsg", ""); render(); window.scrollTo(0, 0); }
+      else if (r.status === "badurl") say("regMsg", "유튜브·블로그 주소는 https:// 로 시작하는 전체 주소로 넣어 주세요.", "err");
+      else if (r.status === "bad") say("regMsg", "빈칸을 모두 채워 주세요.", "err");
+      else handleOther(r, "regMsg");
+    }).catch(() => say("regMsg", "연결이 되지 않아요. 잠시 후 다시 해 주세요.", "err")).finally(() => $("regBtn").disabled = false);
+});
+
+$("kinds").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  kind = b.dataset.k;
+  [...$("kinds").children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("url").placeholder = kind === "유튜브" ? "유튜브 영상 링크 붙여넣기" : kind === "블로그" ? "블로그 글 링크 붙여넣기" : "인스타 " + kind + " 링크 붙여넣기";
+});
+$("add").addEventListener("submit", e => {
+  e.preventDefault();
+  let url = $("url").value.trim();
+  const m = /https?:\/\/\S+/.exec(url); if (m) url = m[0];   // 공유 문구째 붙여 넣어도 주소만
+  if (!/^https?:\/\//.test(url)) return say("addMsg", "https:// 로 시작하는 링크를 넣어 주세요.", "err");
+  $("addBtn").disabled = true; say("addMsg", "등록 중…");
+  call({ action: "supPost", kind, url }).then(r => {
+    if (r.status === "ok") { me = r.me; $("url").value = ""; say("addMsg", kind + " 링크를 등록했어요.", "ok"); render(); }
+    else if (r.status === "notinsta") say("addMsg", "릴스·피드는 인스타그램 게시물 링크를 넣어 주세요.", "err");
+    else if (r.status === "notyt") say("addMsg", "유튜브 영상 링크를 넣어 주세요.", "err");
+    else if (r.status === "dup") say("addMsg", "이미 등록한 링크예요.", "err");
+    else if (r.status === "bad") say("addMsg", "링크를 다시 확인해 주세요.", "err");
+    else handleOther(r, "addMsg");
+  }).catch(() => say("addMsg", "연결이 되지 않아요. 잠시 후 다시 해 주세요.", "err")).finally(() => $("addBtn").disabled = false);
+});
+$("posts").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  if (!confirm("이 링크를 지울까요?")) return;
+  b.disabled = true;
+  call({ action: "supPostDel", id: b.dataset.del }).then(r => {
+    if (r.status === "ok") { me = r.me; render(); }
+    else if (r.status === "checked") { alert("이미 확인된 링크라 지울 수 없어요. 카톡방으로 알려 주세요."); b.disabled = false; }
+    else handleOther(r);
+  }).catch(() => { alert("연결이 되지 않아요."); b.disabled = false; });
+});
+
+function handleOther(r, msgId) {
+  if (r.status === "none") fail("링크가 올바르지 않아요. 받으신 링크를 다시 확인해 주세요.");
+  else if (r.status === "stopped") fail("활동이 종료된 링크예요. 궁금한 점은 @bebeknow DM으로 문의해 주세요.");
+  else if (r.status === "noreg") { openReg(true); }
+  else if (msgId) say(msgId, "다시 시도해 주세요. (" + r.status + ")", "err");
+}
+
+if (key.length < 24) fail("링크가 올바르지 않아요. 받으신 링크를 다시 확인해 주세요.");
+else call({ action: "supMe" }).then(r => { if (r.status === "ok") { me = r.me; render(); } else handleOther(r); })
+  .catch(() => fail("연결이 되지 않아요. 잠시 후 새로고침해 주세요."));
+</script>
+</body>
+</html>
