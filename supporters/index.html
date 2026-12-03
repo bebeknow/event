@@ -5,70 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>베베노 서포터즈 1기 · 내 활동</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  :root { --bg: #FBF7F3; --card: #fff; --ink: #2b2420; --ink2: #6f655e; --line: #eadfd4; --brown: #8E6C57; --deep: #4A3A30; --soft: #F1E6DC;
-    --ok: #1e7a46; --ok-bg: #e7f5ec; --no: #b3261e; --no-bg: #fdecea; --wait: #8a6d00; --wait-bg: #fff6d6; }
+  :root { --bg: #F6F1EB; --card: #fff; --ink: #2A211C; --ink2: #7A6E66; --ink3: #ADA197; --line: #EEE5DB; --line2: #F4EEE7; --brown: #8E6C57; --deep: #4A3A30; --soft: #F3EAE1;
+    --ok: #2F7D4F; --ok-bg: #E6F3EA; --no: #B83A32; --no-bg: #FCE9E7; --wait: #B06A00; --wait-bg: #FFF1DC;
+    --shadow: 0 1px 2px rgba(74,58,48,.04), 0 4px 16px rgba(74,58,48,.06); }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 15px; line-height: 1.5; }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px 60px; }
-  header { text-align: center; margin: 6px 0 16px; }
-  header img { height: 26px; }
-  header h1 { font-size: 19px; margin: 8px 0 2px; color: var(--deep); }
-  header p { margin: 0; color: var(--ink2); font-size: 13px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
-  .card h2 { font-size: 16px; margin: 0 0 10px; color: var(--deep); display: flex; justify-content: space-between; align-items: center; }
-  .card h2 small { font-weight: 400; font-size: 12px; color: var(--ink2); }
-  label.f { display: grid; gap: 4px; font-size: 13px; color: var(--ink2); margin-bottom: 10px; }
-  label.f b { color: var(--ink); font-weight: 700; }
-  input { font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
-  input:focus { outline: 2px solid var(--brown); outline-offset: -1px; }
-  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 10px 12px; }
-  button.primary { background: var(--brown); border-color: var(--brown); color: #fff; font-weight: 700; width: 100%; padding: 13px; font-size: 16px; }
+  body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 16px; }
+  header img { height: 20px; display: block; }
+  header p { margin: 0; color: var(--ink2); font-size: 13px; font-weight: 600; }
+  header h1 { display: none; }
+  .card { background: var(--card); border-radius: 20px; padding: 20px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .card h2 { font-size: 16px; font-weight: 800; margin: 0 0 14px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; letter-spacing: -0.02em; }
+  .card h2 small { font-weight: 600; font-size: 12.5px; color: var(--ink3); }
+  label.f { display: grid; gap: 6px; font-size: 12.5px; color: var(--ink3); margin-bottom: 14px; }
+  label.f b { color: var(--ink2); font-weight: 700; }
+  input { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); width: 100%; outline: none; -webkit-appearance: none; appearance: none; }
+  input:focus { border-color: var(--brown); box-shadow: 0 0 0 3px rgba(142,108,87,.12); }
+  button { font: inherit; cursor: pointer; border-radius: 12px; border: 0; background: var(--line2); color: var(--ink); padding: 10px 12px; }
+  button.primary { background: var(--brown); color: #fff; font-weight: 700; width: 100%; padding: 15px; font-size: 16px; margin-top: 4px; }
   button:disabled { opacity: .5; cursor: default; }
-  .msg { font-size: 13px; margin-top: 8px; min-height: 1em; }
+  .msg { font-size: 13px; margin-top: 10px; min-height: 1em; color: var(--ink2); }
   .msg.err { color: var(--no); }
-  .msg.ok { color: var(--ok); }
-  .note { font-size: 12px; color: var(--ink2); margin: 8px 0 0; }
-  .center { text-align: center; padding: 40px 10px; color: var(--ink2); }
-  /* 진행 */
-  .prog { display: grid; gap: 10px; }
-  .pr { display: grid; grid-template-columns: 58px 1fr 44px; align-items: center; gap: 8px; font-size: 14px; }
-  .pr b { color: var(--deep); }
-  .bar { display: flex; gap: 4px; }
-  .bar i { flex: 1; height: 12px; border-radius: 6px; background: var(--soft); }
-  .bar i.on { background: var(--brown); }
-  .pr .n { text-align: right; font-weight: 700; }
-  .due { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--soft); font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
-  .due b { color: var(--deep); }
+  .msg.ok { color: var(--ok); font-weight: 600; }
+  .note { font-size: 12.5px; color: var(--ink2); margin: 12px 0 0; line-height: 1.6; }
+  .center { text-align: center; padding: 60px 10px; color: var(--ink2); }
+  .intro { background: var(--deep); color: #fff; border-radius: 20px; padding: 22px 20px; margin-bottom: 12px; }
+  .intro b { font-size: 19px; display: block; margin-bottom: 4px; letter-spacing: -0.02em; }
+  .intro span { font-size: 13.5px; color: rgba(255,255,255,.7); }
+  /* 진행 (상단 갈색 카드) */
+  .hero { background: var(--deep); color: #fff; border-radius: 22px; padding: 22px 20px 18px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .hero .top { display: flex; align-items: center; gap: 18px; }
+  .ring { position: relative; width: 104px; height: 104px; flex: none; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring .num { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1.1; }
+  .ring .num b { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+  .ring .num small { display: block; font-size: 12px; color: rgba(255,255,255,.6); font-weight: 600; }
+  .hero .txt { flex: 1; min-width: 0; }
+  .hero .txt .t1 { font-size: 13px; color: rgba(255,255,255,.65); }
+  .hero .txt .t2 { font-size: 19px; font-weight: 800; margin: 2px 0 10px; letter-spacing: -0.02em; }
+  .prog { display: grid; gap: 7px; }
+  .pr { display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: 8px; font-size: 12.5px; color: rgba(255,255,255,.75); }
+  .pr .n { text-align: right; font-weight: 700; color: #fff; }
+  .bar { display: flex; gap: 3px; }
+  .bar i { flex: 1; height: 7px; border-radius: 99px; background: rgba(255,255,255,.15); }
+  .bar i.on { background: #E9CDB4; }
+  .due { margin-top: 16px; padding: 11px 14px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 13.5px; display: flex; justify-content: space-between; gap: 8px; color: rgba(255,255,255,.8); }
+  .due b { color: #fff; }
   .due span:first-child { white-space: nowrap; }
-  .due span:last-child { text-align: right; }
-  .due.late { background: var(--no-bg); color: var(--no); }
-  .done { margin-top: 10px; text-align: center; font-weight: 700; color: var(--ok); }
+  .due span:last-child { text-align: right; font-weight: 700; color: #fff; }
+  .due.late span:last-child { color: #FFB4A8; }
+  .due.soon span:last-child { color: #FFC98A; }
+  .done { margin-top: 12px; text-align: center; font-weight: 700; color: #CDEBD6; font-size: 14px; }
   /* 등록 */
-  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-  .kinds button { padding: 9px 4px; font-weight: 700; color: var(--ink2); }
-  .kinds button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
-  .addrow { display: flex; gap: 6px; }
+  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 12px; background: var(--line2); padding: 4px; border-radius: 14px; }
+  .kinds button { padding: 9px 4px; font-weight: 700; font-size: 14px; color: var(--ink2); background: none; border-radius: 10px; }
+  .kinds button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .addrow { display: flex; gap: 8px; }
   .addrow input { flex: 1; min-width: 0; }
-  .addrow button { flex: none; background: var(--brown); border-color: var(--brown); color: #fff; font-weight: 700; padding: 0 16px; }
+  .addrow button { flex: none; background: var(--brown); color: #fff; font-weight: 700; padding: 0 18px; }
   /* 게시물 */
-  .post { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .post { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line2); }
   .post:first-child { border-top: 0; padding-top: 0; }
-  .kind { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--soft); color: var(--deep); }
-  .post a { color: var(--ink); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .post .sub { grid-column: 2 / 4; font-size: 12px; color: var(--ink2); display: flex; gap: 8px; align-items: center; }
-  .st { font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
+  .kind { min-width: 50px; text-align: center; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 3px 8px; background: var(--soft); color: var(--deep); }
+  .post a { color: var(--ink); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+  .post .sub { grid-column: 2 / 4; font-size: 12px; color: var(--ink3); display: flex; gap: 8px; align-items: center; }
+  .st { font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 2px 8px; }
   .st.s0 { background: var(--wait-bg); color: var(--wait); }
   .st.s1 { background: var(--ok-bg); color: var(--ok); }
   .st.s2 { background: var(--no-bg); color: var(--no); }
-  .del { border: 0; background: none; color: var(--ink2); padding: 4px 6px; font-size: 13px; }
-  .info { display: grid; grid-template-columns: 90px 1fr; gap: 4px 8px; font-size: 14px; }
-  .info span { color: var(--ink2); }
+  .del { background: none; color: var(--ink3); padding: 4px 8px; font-size: 13px; border-radius: 8px; }
+  .del:hover { background: var(--no-bg); color: var(--no); }
+  .empty { text-align: center; color: var(--ink3); font-size: 13.5px; padding: 14px 0 4px; }
+  .info { display: grid; grid-template-columns: 76px 1fr; gap: 8px 10px; font-size: 14px; }
+  .info span { color: var(--ink3); }
   .info div { word-break: break-all; }
-  .link { background: none; border: 0; color: var(--brown); padding: 0; font-size: 13px; text-decoration: underline; }
-  footer { text-align: center; font-size: 11px; color: #b0a59b; margin-top: 24px; }
+  .info a { color: var(--brown); }
+  .link { background: var(--line2); color: var(--ink2); padding: 5px 12px; font-size: 12.5px; font-weight: 700; border-radius: 99px; }
+  #regCancel { display: block; margin: 12px auto 0; }
+  footer { text-align: center; font-size: 11.5px; color: var(--ink3); margin-top: 24px; }
 </style>
 </head>
 <body>
@@ -76,13 +95,14 @@
   <header>
     <img src="../img/logo.png" alt="bebeknow">
     <h1>아기비데 서포터즈 1기</h1>
-    <p id="hello">내 활동 페이지</p>
+    <p id="hello"></p>
   </header>
 
   <div id="loading" class="center">불러오는 중…</div>
   <div id="fail" class="center" hidden></div>
 
   <!-- 정보 등록 -->
+  <div class="intro" id="intro" hidden><b>서포터즈 1기에 오신 걸 환영해요 🫧</b><span>아래 정보를 한 번만 등록하면, 이 페이지에서 게시물 링크를 올리고 진행 상황을 볼 수 있어요.</span></div>
   <form id="reg" class="card" hidden autocomplete="on">
     <h2 id="regTitle">서포터 정보 등록</h2>
     <label class="f"><b>이름</b><input id="fName" maxlength="20" required autocomplete="name"></label>
@@ -99,9 +119,11 @@
 
   <!-- 내 활동 -->
   <div id="main" hidden>
-    <div class="card">
-      <h2>내 진행 상황 <small>4주 동안 7개</small></h2>
-      <div class="prog" id="prog"></div>
+    <div class="hero">
+      <div class="top">
+        <div class="ring" id="ring"></div>
+        <div class="txt"><div class="t1">아기비데 서포터즈 1기</div><div class="t2" id="heroMsg">내 진행 상황</div><div class="prog" id="prog"></div></div>
+      </div>
       <div class="due" id="due"></div>
       <div class="done" id="done" hidden>🎉 7개를 모두 올려 주셨어요. 감사해요!</div>
     </div>
@@ -134,7 +156,7 @@
     </div>
   </div>
 
-  <footer>문의: 서포터즈 카톡방 또는 @bebeknow DM · v2026.12.02-1</footer>
+  <footer>문의: 서포터즈 카톡방 또는 @bebeknow DM · v2026.12.03-1</footer>
 </div>
 
 <script>
@@ -152,7 +174,7 @@ function call(body) {
     .then(r => r.json()).finally(() => clearTimeout(t));
 }
 const say = (id, text, cls) => { $(id).className = "msg" + (cls ? " " + cls : ""); $(id).textContent = text; };
-function fail(text) { $("loading").hidden = true; $("reg").hidden = true; $("main").hidden = true; $("fail").hidden = false; $("fail").textContent = text; }
+function fail(text) { $("loading").hidden = true; $("reg").hidden = true; $("intro").hidden = true; $("main").hidden = true; $("fail").hidden = false; $("fail").textContent = text; }
 
 function dateOnly(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
 function today() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -172,21 +194,26 @@ function counts(posts) {
 
 function render() {
   $("loading").hidden = true; $("fail").hidden = true;
-  $("hello").textContent = me.name ? me.name + "님의 활동 페이지" : "@" + me.insta + "님, 환영해요";
+  $("hello").textContent = me.name ? me.name + "님" : "@" + me.insta;
   if (me.state === "초대") { openReg(true); return; }
-  $("reg").hidden = true; $("main").hidden = false;
+  $("reg").hidden = true; $("intro").hidden = true; $("main").hidden = false;
   const c = counts(me.posts);
   const bar = (n, g) => "<div class='bar'>" + Array.from({ length: g }, (_, i) => "<i class='" + (i < n ? "on" : "") + "'></i>").join("") + "</div>";
-  $("prog").innerHTML =
-    ["릴스", "피드"].map(k => "<div class='pr'><b>" + k + "</b>" + bar(c[k], GOAL[k]) + "<span class='n'>" + c[k] + "/" + GOAL[k] + "</span></div>").join("") +
-    ((c["유튜브"] + c["블로그"]) ? "<div class='pr'><b>유튜브·블로그</b><span></span><span class='n'>" + (c["유튜브"] + c["블로그"]) + "개</span></div>" : "");
+  $("prog").innerHTML = ["릴스", "피드"].map(k => "<div class='pr'><span>" + k + "</span>" + bar(c[k], GOAL[k]) + "<span class='n'>" + c[k] + "/" + GOAL[k] + "</span></div>").join("");
+  const done = Math.min(c["릴스"], 4) + Math.min(c["피드"], 3), R = 46, L = 2 * Math.PI * R;
+  $("ring").innerHTML = "<svg width='104' height='104' viewBox='0 0 104 104'><circle cx='52' cy='52' r='" + R + "' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='9'/>" +
+    "<circle cx='52' cy='52' r='" + R + "' fill='none' stroke='#E9CDB4' stroke-width='9' stroke-linecap='round' stroke-dasharray='" + L + "' stroke-dashoffset='" + (L * (1 - done / 7)) + "'/></svg>" +
+    "<div class='num'><div><b>" + done + "</b><small>/ 7개</small></div></div>";
+  $("heroMsg").textContent = done >= 7 ? "모두 올렸어요!" : done === 0 ? "첫 게시물을 올려 주세요" : (7 - done) + "개 남았어요";
+  const ext2 = c["유튜브"] + c["블로그"];
+  if (ext2) $("prog").insertAdjacentHTML("beforeend", "<div class='pr'><span style='grid-column:1/3'>유튜브·블로그</span><span class='n'>" + ext2 + "</span></div>");
   const due = dateOnly(me.due), dueEl = $("due");
-  dueEl.classList.remove("late");
+  dueEl.classList.remove("late", "soon");
   if (!due) dueEl.innerHTML = "<span>마감일</span><span>제품을 받으신 날이 확인되면 표시돼요</span>";
   else {
     const left = Math.round((due - today()) / 864e5);
     dueEl.innerHTML = "<span>마감 <b>" + md(due) + "</b></span><span>" + (left > 0 ? "D-" + left : left === 0 ? "오늘 마감" : "마감 지남") + "</span>";
-    if (left < 0) dueEl.classList.add("late");
+    if (left < 0) dueEl.classList.add("late"); else if (left <= 7) dueEl.classList.add("soon");
   }
   $("done").hidden = !(c["릴스"] >= 4 && c["피드"] >= 3);
   $("postCount").textContent = me.posts.length ? me.posts.length + "개" : "";
@@ -194,7 +221,7 @@ function render() {
     "<div class='post'><span class='kind'>" + esc(p.kind) + "</span><a href='" + esc(p.url) + "' target='_blank' rel='noopener'>" + esc(p.url.replace(/^https?:\/\/(www\.)?/, "")) + "</a>" +
     (p.check === "확인 전" ? "<button class='del' data-del='" + esc(p.id) + "' aria-label='지우기'>✕</button>" : "<span></span>") +
     "<div class='sub'><span>" + esc(p.at) + "</span><span class='st " + CHECK_CLS[p.check] + "'>" + esc(p.check) + "</span></div></div>").join("")
-    : "<div class='note'>아직 등록한 게시물이 없어요.</div>";
+    : "<div class='empty'>아직 등록한 게시물이 없어요.</div>";
   const ext = u => u ? "<a href='" + esc(u) + "' target='_blank' rel='noopener'>" + esc(u.replace(/^https?:\/\/(www\.)?/, "")) + "</a>" : "-";
   $("info").innerHTML =
     "<span>이름</span><div>" + esc(me.name) + "</div><span>연락처</span><div>" + esc(me.phone) + "</div>" +
@@ -203,7 +230,7 @@ function render() {
 }
 
 function openReg(first) {
-  $("loading").hidden = true; $("main").hidden = first; $("reg").hidden = false;
+  $("loading").hidden = true; $("main").hidden = first; $("reg").hidden = false; $("intro").hidden = !first;
   $("regTitle").textContent = first ? "서포터 정보 등록" : "내 정보 수정";
   $("regBtn").textContent = first ? "등록하기" : "저장";
   $("regCancel").hidden = first;
