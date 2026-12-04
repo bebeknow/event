@@ -156,7 +156,7 @@
     </div>
   </div>
 
-  <footer>문의: 서포터즈 카톡방 또는 @bebeknow DM · v2026.12.03-1</footer>
+  <footer>문의: 서포터즈 카톡방 또는 @bebeknow_ DM · v2026.12.04-1</footer>
 </div>
 
 <script>
@@ -290,7 +290,7 @@ $("posts").addEventListener("click", e => {
 
 function handleOther(r, msgId) {
   if (r.status === "none") fail("링크가 올바르지 않아요. 받으신 링크를 다시 확인해 주세요.");
-  else if (r.status === "stopped") fail("활동이 종료된 링크예요. 궁금한 점은 @bebeknow DM으로 문의해 주세요.");
+  else if (r.status === "stopped") fail("활동이 종료된 링크예요. 궁금한 점은 @bebeknow_ DM으로 문의해 주세요.");
   else if (r.status === "noreg") { openReg(true); }
   else if (msgId) say(msgId, "다시 시도해 주세요. (" + r.status + ")", "err");
 }
